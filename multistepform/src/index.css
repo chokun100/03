@@ -1,0 +1,200 @@
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('./assets/fonts/Ubuntu-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('./assets/fonts/Ubuntu-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('./assets/fonts/Ubuntu-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --blue-950: hsl(213, 96%, 18%);
+  --purple-600: hsl(243, 100%, 62%);
+  --blue-300: hsl(228, 100%, 84%);
+  --blue-200: hsl(206, 94%, 87%);
+  --red-500: hsl(354, 84%, 57%);
+  --grey-500: hsl(231, 11%, 63%);
+  --purple-200: hsl(229, 24%, 87%);
+  --blue-100: hsl(218, 100%, 97%);
+  --blue-50: hsl(231, 100%, 99%);
+  --white: #ffffff;
+
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--blue-950);
+  background: var(--blue-100);
+}
+
+.msf-root {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.msf-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 940px;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(2, 41, 90, 0.12);
+  overflow: hidden;
+}
+
+.msf-sidebar {
+  /* Mobile: use mobile bg */
+  background: url('./assets/images/bg-sidebar-mobile.svg') top left / cover no-repeat,
+    var(--purple-600);
+  color: var(--white);
+  padding: 2rem 1.25rem;
+}
+
+.msf-content {
+  padding: 2rem 1.25rem 6rem;
+}
+
+@media (min-width: 900px) {
+  .msf-card {
+    grid-template-columns: 300px 1fr;
+  }
+  .msf-sidebar {
+    /* Desktop: swap to desktop bg */
+    background: url('./assets/images/bg-sidebar-desktop.svg') center left / cover no-repeat,
+      var(--purple-600);
+    padding: 2rem;
+  }
+  .msf-content {
+    padding: 3rem 5rem 2rem 3rem;
+  }
+}
+
+/* Sidebar */
+.sidebar .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.sidebar li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0.9;
+}
+.sidebar li.active { opacity: 1; }
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.7);
+  color: var(--white);
+  font-weight: 700;
+}
+.step-text { display: grid; }
+.step-title { color: var(--blue-300); text-transform: uppercase; font-size: 12px; letter-spacing: 1.2px; }
+.step-label { color: var(--white); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Active state: filled circle */
+.sidebar li.active .step-number {
+  background: var(--blue-100);
+  color: var(--blue-950);
+  border-color: var(--blue-100);
+}
+
+/* Panels */
+.panel { display: grid; gap: 1rem; }
+.panel.center { justify-items: center; text-align: center; }
+.panel-title { font-size: 2.1rem; line-height: 1.2; margin: 0; font-weight: 700; }
+.panel-subtitle { color: var(--grey-500); margin: 0; font-weight: 500; }
+.panel-subtitle.center-text { max-width: 46ch; }
+
+/* Fields */
+.field { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.field-label { font-weight: 500; }
+.input {
+  border: 1px solid var(--purple-200);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  background: var(--white);
+}
+.input:focus { outline: 2px solid var(--purple-600); border-color: transparent; }
+.input-error { border-color: var(--red-500); }
+.field-error { color: var(--red-500); font-size: 0.85rem; }
+::placeholder { color: var(--grey-500); opacity: 1; }
+
+/* Plans */
+.plan-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .plan-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.plan-card {
+  text-align: left;
+  border: 1px solid var(--purple-200);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--blue-50);
+  cursor: pointer;
+}
+.plan-card.selected { border-color: var(--purple-600); background: var(--blue-100); }
+.plan-title { font-weight: 700; }
+.plan-price { color: var(--grey-500); }
+.plan-bonus { color: var(--blue-950); font-size: 0.9rem; }
+
+.billing-toggle { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+.billing-toggle label { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Add-ons */
+.addon-list { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+.addon-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; border: 1px solid var(--purple-200); border-radius: 10px; padding: 0.75rem 1rem; background: var(--blue-50); }
+.addon-item.selected { border-color: var(--purple-600); background: var(--blue-100); }
+.addon-title { font-weight: 700; }
+.addon-desc { color: var(--grey-500); font-size: 0.95rem; }
+.addon-price { color: var(--purple-600); font-weight: 700; }
+
+/* Summary */
+.summary-card { background: var(--blue-50); border-radius: 12px; padding: 1rem; }
+.summary-header { display: flex; align-items: center; justify-content: space-between; }
+.summary-plan { font-weight: 700; }
+.summary-plan-price { font-weight: 700; }
+.link { background: transparent; border: none; color: var(--grey-500); text-decoration: underline; cursor: pointer; padding: 0; }
+.summary-sep { height: 1px; background: var(--purple-200); margin: 1rem 0; }
+.summary-row { display: flex; justify-content: space-between; color: var(--grey-500); font-size: 0.95rem; }
+.summary-total { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+.total-amount { color: var(--purple-600); font-size: 1.2rem; font-weight: 700; }
+
+/* Actions */
+.msf-actions { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; background: var(--white); padding-top: 1.5rem; margin-top: 2rem; }
+.btn { border: none; border-radius: 10px; padding: 0.9rem 1.3rem; font-weight: 700; cursor: pointer; }
+.btn-primary { background: var(--blue-950); color: var(--white); box-shadow: 0 3px 8px rgba(2,41,90,0.2); }
+.btn-primary:hover { background: hsl(213, 96%, 22%); }
+.btn-ghost { background: transparent; color: var(--grey-500); }
+
+/* Thank you */
+.ty-icon { width: 80px; height: 80px; background: var(--purple-600); mask: url('./assets/images/icon-thank-you.svg') center/contain no-repeat; -webkit-mask: url('./assets/images/icon-thank-you.svg') center/contain no-repeat; }
